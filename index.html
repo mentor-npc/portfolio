@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Nazirjon | AI & Web Developer</title>
+    <meta name="description" content="Madaminov Nazirjon: AI va web dasturchi, informatika o'qituvchisi. Loyihalar, ko'nikmalar, CV va aloqa.">
+    <meta name="theme-color" content="#050b18">
+    <meta property="og:title" content="Nazirjon | AI & Web Developer">
+    <meta property="og:description" content="Loyihalar, ko'nikmalar, CV va aloqa">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://zumer.gamer.gd/images/og.jpg">
+    <link rel="icon" href="images/logo.png">
+    <script>
+        // Mavzu sahifa chizilishidan oldin qo'yiladi (miltillamasligi uchun)
+        try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) { }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css?v=6">
+</head>
+<body>
+    <canvas id="snow" aria-hidden="true"></canvas>
+
+    <!-- Kompyuter: chap panel -->
+    <aside class="sidebar">
+        <a class="brand" href="#home">
+            <img src="images/logo.png" alt="" width="84" height="84">
+            <strong>Nazirjon</strong>
+            <span data-i18n="role">AI & Web Developer</span>
+        </a>
+        <nav class="side-nav" data-nav>
+            <a href="#home"><i class="fas fa-house"></i><span data-i18n="nav_home">Bosh sahifa</span></a>
+            <a href="#about"><i class="fas fa-user"></i><span data-i18n="nav_about">Men haqimda</span></a>
+            <a href="#projects"><i class="fas fa-folder"></i><span data-i18n="nav_projects">Loyihalar</span></a>
+            <a href="#skills"><i class="fas fa-code"></i><span data-i18n="nav_skills">Ko'nikmalar</span></a>
+            <a href="#contact"><i class="fas fa-envelope"></i><span data-i18n="nav_contact">Aloqa</span></a>
+        </nav>
+        <div class="side-tools">
+            <button class="icon-btn" data-act="theme" data-i18n-aria="aria_theme" aria-label="Mavzu"></button>
+        </div>
+        <div class="langs" role="group" aria-label="Til">
+            <button data-lang="uz">O'zbek</button>
+            <button data-lang="en">English</button>
+            <button data-lang="ru">Русский</button>
+        </div>
+        <div class="socials" data-socials></div>
+    </aside>
+
+    <!-- Telefon va planshet: tepa panel -->
+    <header class="topbar">
+        <a class="topbar-brand" href="#home"><img src="images/logo.png" alt="" width="34" height="34"><strong>Nazirjon</strong></a>
+        <div class="topbar-tools">
+            <button class="icon-btn" data-act="theme" data-i18n-aria="aria_theme" aria-label="Mavzu"></button>
+            <button class="icon-btn lang-toggle" id="langToggle" aria-expanded="false" aria-controls="langMenu"><i class="fas fa-globe"></i><b id="langNow">UZ</b></button>
+        </div>
+        <div class="lang-menu" id="langMenu" hidden>
+            <button data-lang="uz">O'zbekcha</button>
+            <button data-lang="en">English</button>
+            <button data-lang="ru">Русский</button>
+        </div>
+    </header>
+
+    <main class="page">
+        <section class="stories glass" aria-label="Stories"><div class="stories-row" id="storiesRow"></div></section>
+
+        <section id="home" class="hero">
+            <div class="orbit" id="orbit">
+                <svg class="orbit-line back" aria-hidden="true"><path /></svg>
+                <div class="laptop-wrap" aria-hidden="true">
+                    <div class="laptop" id="laptop">
+                        <div class="lap-screen">
+                            <div class="lap-dots"><i></i><i></i><i></i></div>
+                            <div class="lap-code"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                        </div>
+                        <div class="lap-back"><img src="images/logo.png" alt=""></div>
+                        <div class="lap-base"><div class="lap-keys"></div><div class="lap-pad"></div></div>
+                        <div class="lap-front"></div>
+                        <div class="lap-side"></div>
+                        <div class="lap-side r"></div>
+                    </div>
+                    <div class="lap-shadow"></div>
+                </div>
+                <svg class="orbit-line front" aria-hidden="true"><path /></svg>
+                <button class="planet" type="button" data-project="sadaf"><i class="fas fa-wallet"></i><span>Sadaf</span></button>
+                <a class="planet" href="https://havobor.lovable.app/" target="_blank" rel="noopener"><i class="fas fa-cloud-sun"></i><span data-i18n="p_weather">Ob-havo</span></a>
+                <a class="planet" href="https://soff.uz/seller/215492" target="_blank" rel="noopener"><i class="fas fa-palette"></i><span data-i18n="orbit_design">Dizayn</span></a>
+                <a class="planet" href="https://github.com/XPzumer" target="_blank" rel="noopener"><i class="fas fa-code"></i><span>Web</span></a>
+            </div>
+
+            <div class="hero-card glass" data-tilt="5">
+                <div class="avatar"><img src="images/profile.webp" alt="Madaminov Nazirjon" width="148" height="148"></div>
+                <h1 data-i18n="hero_title">Assalomu alaykum, men Nazirjon</h1>
+                <p class="role" data-i18n="role">AI & Web Developer</p>
+                <div class="btns">
+                    <a class="btn primary" href="#projects"><i class="fas fa-folder-open"></i><span data-i18n="btn_portfolio">Portfolio</span></a>
+                    <a class="btn outline" href="#contact"><i class="fas fa-envelope"></i><span data-i18n="nav_contact">Aloqa</span></a>
+                    <a class="btn violet" id="cvLink" href="cv/Madaminov_Nazirjon_CV_uz.pdf" download><i class="fas fa-download"></i><span data-i18n="btn_cv">CV yuklab olish</span></a>
+                </div>
+                <div class="socials" data-socials></div>
+            </div>
+        </section>
+
+        <section id="about" class="block glass">
+            <h2 data-i18n="nav_about">Men haqimda</h2>
+            <p class="talaba"><i class="fas fa-graduation-cap"></i><span data-i18n="about_0"></span></p>
+            <p data-i18n="about_1"></p>
+            <p data-i18n="about_2"></p>
+        </section>
+
+        <section id="projects" class="block glass">
+            <h2 data-i18n="projects_title">Mening loyihalarim</h2>
+            <div class="cards" id="cards"></div>
+            <h3 class="sub" id="sites"><b>48</b> <span data-i18n="all_title">ta sayt: hammasi bir joyda</span></h3>
+            <div class="filtr">
+                <div class="chips" id="chips" role="group"></div>
+                <label class="qidir"><i class="fas fa-magnifying-glass"></i><input id="qidir" type="search" data-i18n-ph="search" placeholder="Qidirish"></label>
+            </div>
+            <div class="ishlar" id="ishlar"></div>
+            <p class="yoq" id="yoq" data-i18n="none" hidden>Hech narsa topilmadi</p>
+            <div class="btns"><button class="btn outline" id="yana" type="button"></button></div>
+            <h3 class="sub"><i class="fab fa-telegram"></i> <span data-i18n="bots">Telegram botlarim</span></h3>
+            <div class="botlar" id="botlar"></div>
+        </section>
+
+        <section id="skills" class="block glass">
+            <h2 data-i18n="skills_title">Texnologiyalar</h2>
+            <div class="stats">
+                <div class="stat"><b data-count="3">3</b><span data-i18n="st_years">Yillik tajriba</span></div>
+                <div class="stat"><b data-count="48">48</b><span data-i18n="st_sites">Sayt yaratilgan</span></div>
+                <div class="stat"><b data-count="30">30</b><span data-i18n="skills_title">Texnologiyalar</span></div>
+            </div>
+            <div class="skills" id="skillsGrid"></div>
+        </section>
+
+        <section class="slider glass" id="slider" aria-roledescription="carousel">
+            <div class="track">
+                <div class="slide"><i class="fas fa-code"></i><h3>Full Stack Developer</h3><p data-i18n="sl_1"></p></div>
+                <div class="slide"><i class="fas fa-robot"></i><h3>AI Specialist</h3><p data-i18n="sl_2"></p></div>
+                <div class="slide"><i class="fas fa-mobile-screen"></i><h3>Mobile Developer</h3><p data-i18n="sl_3"></p></div>
+            </div>
+            <button class="icon-btn prev" data-i18n-aria="aria_prev" aria-label="Oldingi"><i class="fas fa-chevron-left"></i></button>
+            <button class="icon-btn next" data-i18n-aria="aria_next" aria-label="Keyingi"><i class="fas fa-chevron-right"></i></button>
+            <div class="dots"></div>
+        </section>
+
+        <section id="contact" class="block glass">
+            <h2 data-i18n="contact_title">Bog'lanish</h2>
+            <div class="contact">
+                <div class="contact-list" id="contactList"></div>
+                <form id="contactForm">
+                    <label><span data-i18n="f_name">Ismingiz</span><input name="ism" type="text" autocomplete="name" maxlength="80" required></label>
+                    <label><span data-i18n="f_contact">Telefon yoki email</span><input name="aloqa" type="text" maxlength="120" required></label>
+                    <label><span data-i18n="f_msg">Xabaringiz</span><textarea name="xabar" rows="5" maxlength="1500" required></textarea></label>
+                    <div class="btns">
+                        <button class="btn primary" type="submit" value="mail"><i class="fas fa-paper-plane"></i><span data-i18n="f_mail">Xabar yuborish</span></button>
+                        <button class="btn outline" type="submit" value="tg"><i class="fab fa-telegram"></i><span data-i18n="f_tg">Telegram orqali</span></button>
+                    </div>
+                    <input class="tuzoq" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <p class="holat" id="holat" role="status" hidden></p>
+                    <p class="note" data-i18n="f_note"></p>
+                </form>
+            </div>
+        </section>
+
+        <footer class="footer glass">
+            <div class="foot-brand"><img src="images/logo.png" alt="" width="60" height="60"><div><strong>Nazirjon</strong><p data-i18n="foot_desc"></p></div></div>
+            <nav>
+                <a href="#home" data-i18n="nav_home">Bosh sahifa</a>
+                <a href="#about" data-i18n="nav_about">Men haqimda</a>
+                <a href="#projects" data-i18n="nav_projects">Loyihalar</a>
+                <a href="#skills" data-i18n="nav_skills">Ko'nikmalar</a>
+                <a href="#contact" data-i18n="nav_contact">Aloqa</a>
+            </nav>
+            <div class="socials" data-socials></div>
+            <p class="copy">&copy; <span id="year">2026</span> Nazirjon. <span data-i18n="rights">Barcha huquqlar himoyalangan</span></p>
+        </footer>
+    </main>
+
+    <!-- Telefon va planshet: pastki menyu -->
+    <nav class="dock" data-nav>
+        <a href="#home"><i class="fas fa-house"></i><span data-i18n="nav_home">Bosh sahifa</span></a>
+        <a href="#about"><i class="fas fa-user"></i><span data-i18n="nav_about">Men haqimda</span></a>
+        <a href="#projects"><i class="fas fa-folder"></i><span data-i18n="nav_projects">Loyihalar</span></a>
+        <a href="#skills"><i class="fas fa-code"></i><span data-i18n="nav_skills">Ko'nikmalar</span></a>
+        <a href="#contact"><i class="fas fa-envelope"></i><span data-i18n="nav_contact">Aloqa</span></a>
+    </nav>
+
+    <!-- Storis oynasi -->
+    <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Story" hidden>
+        <button class="icon-btn v-prev" data-i18n-aria="aria_prev" aria-label="Oldingi"><i class="fas fa-chevron-left"></i></button>
+        <div class="v-stage">
+            <div class="v-bars"></div>
+            <div class="v-head"><img src="images/profile.webp" alt=""><strong></strong><button class="icon-btn v-close" data-i18n-aria="aria_close" aria-label="Yopish"><i class="fas fa-xmark"></i></button></div>
+            <img class="v-img" alt="" draggable="false">
+            <div class="v-card" hidden></div>
+            <p class="v-cap"></p>
+        </div>
+        <button class="icon-btn v-next" data-i18n-aria="aria_next" aria-label="Keyingi"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <script src="js/sozlama.js?v=6"></script>
+    <script src="js/language.js?v=6"></script>
+    <script src="js/loyihalar.js?v=6"></script>
+    <script src="js/snow.js?v=6"></script>
+    <script src="js/shahar.js?v=6"></script>
+    <script src="js/app.js?v=6"></script>
+</body>
+</html>
